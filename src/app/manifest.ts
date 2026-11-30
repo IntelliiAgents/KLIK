@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { FESTIVAL_SUSPENDED } from "@/lib/config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "KliK 2026 - Kleinmond Inniebos Kunstefees",
     short_name: "KliK 2026",
-    description: "Official guide, programme, venue map & quest for the KliK 2026 Kunstefees in Kleinmond, Western Cape.",
+    description: FESTIVAL_SUSPENDED
+      ? "Thank you for supporting the 2026 Kleinmond inniebos Kunstefees in Kleinmond, Western Cape."
+      : "Official guide, programme, venue map & quest for the KliK 2026 Kunstefees in Kleinmond, Western Cape.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",

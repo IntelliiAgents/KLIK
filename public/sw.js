@@ -1,26 +1,13 @@
 // KliK 2026 Kunstefees Service Worker
-const CACHE_NAME = 'klik-v1.6.8';
+const CACHE_NAME = 'klik-v2.0.0-post-festival';
 
 const PRECACHE_URLS = [
   '/',
-  '/programme',
-  '/youth',
-  '/artists',
-  '/map',
-  '/culture-trail',
-  '/quest',
-  '/my-festival',
-  '/more',
-  '/offline',
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/assets/klik-logo-hero.png',
-  '/assets/sponsors/emotion-ebike-logo.png',
-  '/assets/sponsors/emotion-ebike-activity.jpg',
-  '/assets/sponsors/pura-vida-kayak-logo.jpg',
-  '/assets/sponsors/pura-vida-kayak-activity.jpg',
 ];
 
 // Install: Pre-cache app shell and offline fallback
@@ -110,7 +97,7 @@ self.addEventListener('fetch', (event) => {
             if (cachedResponse) {
               return cachedResponse;
             }
-            return caches.match('/offline');
+            return caches.match('/');
           });
         })
     );

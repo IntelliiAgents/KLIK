@@ -1,6 +1,15 @@
 // KliK 2026 Application Configuration
 import type { QuestSponsor } from "./types";
 
+/**
+ * Post-festival suspension switch.
+ * When true, the public site displays only the post-festival thank-you landing page
+ * and redirects attendee routes cleanly to "/".
+ * Set NEXT_PUBLIC_FESTIVAL_SUSPENDED=false (or change default to false) to restore the full app.
+ */
+export const FESTIVAL_SUSPENDED =
+  process.env.NEXT_PUBLIC_FESTIVAL_SUSPENDED !== "false";
+
 export const QUEST_CONFIG = {
   name: "KLiK Quest",
   subtitle: "Culture Trail Competition",
@@ -133,6 +142,12 @@ export const FESTIVAL_CONFIG = {
     { name: "Overstrand Fire & Rescue", phone: "028 312 2400" },
     { name: "Festival Info Desk", phone: "063 939 2761" },
   ],
+  teamContact: {
+    label: "KliK Festival Info Desk",
+    phoneDisplay: "063 939 2761",
+    phoneHref: "tel:+27639392761",
+    location: "Kleinmond, Overstrand, Western Cape",
+  },
 };
 
 /**
